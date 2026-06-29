@@ -60,6 +60,7 @@ export default function StaffDashboard() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           userEmail: currentUser.email,
+          userName: currentUser.displayName || null,
           item: itemName
         })
       }).catch(err => console.log('Backend Notification Ping failed:', err));

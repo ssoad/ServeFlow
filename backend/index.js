@@ -34,7 +34,7 @@ app.use(express.json());
 
 app.post('/api/notify', async (req, res) => {
   try {
-    const { userEmail, item } = req.body;
+    const { userEmail, userName, item } = req.body;
 
     if (!userEmail || !item) {
       return res.status(400).json({ error: 'Missing userEmail or item in body' });
@@ -43,7 +43,7 @@ app.post('/api/notify', async (req, res) => {
     const payload = {
       notification: {
         title: 'New Order Arrived!',
-        body: `${userEmail.split('@')[0]} requested ${item}`
+        body: `${userName || userEmail.split('@')[0]} requested ${item}`
       }
     };
 
